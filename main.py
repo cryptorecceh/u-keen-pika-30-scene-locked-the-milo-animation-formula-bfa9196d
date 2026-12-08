@@ -62,7 +62,11 @@ def emit(out_path):
     target = Path(out_path)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(FORMULA, encoding="utf-8")
-    print("wrote %s (%d chars, %d bytes)"
+    written = target.read_text(encoding="utf-8")
+    if written != FORMULA:
+        print("written file differs from formula", file=sys.stderr)
+        return 1
+    print("wrote %s (%d chars, %d bytes, read-back verified)"
           % (target, len(FORMULA), len(FORMULA.encode("utf-8"))))
     return 0
 
